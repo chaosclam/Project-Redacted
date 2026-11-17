@@ -1,0 +1,4 @@
+﻿  Zombie game project.cpp
+C:\Users\samec\OneDrive\mycode\Zombie game project\Zombie game project\Zombie game project.cpp(1,5): error C2143: syntax error: missing ';' before '--'
+C:\Users\samec\OneDrive\mycode\Zombie game project\Zombie game project\Zombie game project.cpp(1,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+C:\Users\samec\OneDrive\mycode\Zombie game project\Zombie game project\Zombie game project.cpp(1,5): error C2059: syntax error: '--'
