@@ -16,31 +16,78 @@ double num_valid(string & input_valid, bool, bool);      //integer input validat
 double scientist(double input_valid);
 double zombie(double input_valid);
 void mainMenu();
+void battleMenu();
 int range(int, int);
+string scientistName;
 
 double scientist(double menu_choice){
-
-    string scientistName;
+    string input_valid;
+    double battleMenu_choice;
     cout << "You are now the rogue scientist. Enter your name: ";
     getline(cin, scientistName);
     cout <<  scientistName << ", you stand before your former lab partner, who is now slowly starting to get up.";
     cout << " You shout his name but all you hear ";
-    cout << "is \'Grr, Grr!\'.";
-    cout << "His eyes have turned black and he attempts to attack you. You're now realizing what you have created.";
+    cout << "is \'Grr, Grr!\'."<< endl;
+    cout << "His eyes have turned black and he attempts to attack you. You're now realizing what you have created." << endl;
     cout << " You cannot let this escape the lab - it could mean the end of humanity.";
     //first fight begins.
 
+    battleMenu();
+    getline(cin, input_valid);
+    battleMenu_choice = num_valid(input_valid, false, false);
 
+    while(true) {
+        // Checks to see if input is valid; short circuit
+        if (battleMenu_choice == 1) {
+            cout << "You are not attacking the zombie....will you or won't you get bit???";
+            break;
+        }
+
+        if(battleMenu_choice == 2) {
+            cout << "You are checking your items...";
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+
+        }
+
+        if(battleMenu_choice == 3) {
+            cout << "You are checking your stats...";
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+        }
+
+        if(battleMenu_choice == 4) {
+            cout << "You are checking the zombie's stats...";
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+        }
+        
+ 
+    }
 
     return(0);
 }
+
+void battleMenu(){
+    cout << endl << endl;
+    cout << "\t\t Battle Menu"<< endl;
+    cout << "\t\t-------------" << endl;
+    cout << "\t\t 1. \tAttack" << endl;
+    cout << "\t\t 2. \tItems" << endl;
+    cout << "\t\t 3. \t"<< scientistName << "'s Stats" << endl;
+    cout << "\t\t 4. \tZombie's Stats" << endl;    
+
+    cout <<  ">> ";
+}
+
 
 double zombie(double menu_choice){
     cout << "Grr. Grr. I'm a zombie.";
     return(0);
 }
-
-
 
 
 int main(){
@@ -172,4 +219,5 @@ double num_valid(string & input_valid, bool negative, bool decimal_bool) {
     }
     
     return stod(input_valid);
+}
 }
