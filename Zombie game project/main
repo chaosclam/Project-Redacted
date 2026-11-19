@@ -1,0 +1,175 @@
+//*********************************************************
+// 
+// Zombie title game thing
+//
+// Project contributors: Haylie Burlin, Sam Clements, Diazen Chen
+// Version: 1.1
+//*********************************************************/
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cstdlib>
+
+using namespace std;
+double num_valid(string & input_valid, bool, bool);      //integer input validation
+double scientist(double input_valid);
+double zombie(double input_valid);
+void mainMenu();
+int range(int, int);
+
+double scientist(double menu_choice){
+
+    string scientistName;
+    cout << "You are now the rogue scientist. Enter your name: ";
+    getline(cin, scientistName);
+    cout <<  scientistName << ", you stand before your former lab partner, who is now slowly starting to get up.";
+    cout << " You shout his name but all you hear ";
+    cout << "is \'Grr, Grr!\'.";
+    cout << "His eyes have turned black and he attempts to attack you. You're now realizing what you have created.";
+    cout << " You cannot let this escape the lab - it could mean the end of humanity.";
+    //first fight begins.
+
+
+
+    return(0);
+}
+
+double zombie(double menu_choice){
+    cout << "Grr. Grr. I'm a zombie.";
+    return(0);
+}
+
+
+
+
+int main(){
+    // Initialization
+    string input_valid;
+    double menu_choice;
+    
+    // Main menu
+    mainMenu();
+    
+    // Input for menu
+    getline(cin, input_valid);
+    menu_choice = num_valid(input_valid, false, false);
+    
+    // Program
+    while(true) {
+        // Checks to see if input is valid; short circuit
+        if (menu_choice < 1 || menu_choice > 3) {
+            cout << "\tFollow the instructions in the menu. Or you might just end up being bitten..." << endl;
+            cout <<  ">> ";
+            getline(cin, input_valid);
+        }
+        
+        // Scientist playthrough
+        else if (menu_choice == 1) {
+            scientist(menu_choice);
+            break;
+        }
+        
+        // Zombie playthrough
+        else if (menu_choice == 2) {
+            zombie(menu_choice);
+            break;
+        }
+        
+        // Exit
+        else {
+            break;
+        }
+    }
+    
+    srand(time(NULL)); // Seed the random number generator with the current time
+    // End of the program
+    cout << "Thanks for playing!";
+    
+}
+
+void mainMenu() {
+    cout << "Welcome to Project [REDACTED]. Please select one of the options below: "<< endl;
+    cout << endl; //Menu Options
+    cout << "\t\t Menu"<< endl;
+    cout << "\t\t-----------" << endl;
+    cout << "\t1. \tPlay Scientist"<< endl;
+    cout << "\t2. \tPlay Zombie" << endl;
+    cout << "\t3. \tExit" << endl;
+
+    cout <<  ">> ";
+}
+
+int range(int min, int max) {
+    int x = min + rand() % max;
+    
+    while (true) {
+        if (x > max) {
+            x = min + rand() % max;
+        }
+        else {
+            break;
+        }
+    }
+    
+    return x;
+}
+
+
+double num_valid(string & input_valid, bool negative, bool decimal_bool) {
+    while (true) {
+        // We're assuming the user is inputting in correctly
+        bool is_valid = true;
+        int period_count = 0;
+        
+        // Checks for no input
+        if (input_valid.length() == 0) {
+            cout << "Input must not be empty, try again: ";
+            getline(cin, input_valid);
+            continue;
+        }
+        else if (input_valid == ".") {
+            cout << "Input must have values and not just a decimal point, try again: ";
+            getline(cin, input_valid);
+            continue;
+        }
+	
+        // If there is an input, then check every index
+        for (int i = 0; i < input_valid.length(); i++) {
+            
+            // If the index at i is not a digit
+            if (!isdigit(input_valid[i])) {
+                
+                // Checks for the amount of decimal periods (if there are in input)
+                if (input_valid[i] == '.' && period_count < 1 && decimal_bool) {
+                    period_count++;
+                    continue;
+                }
+                
+                // If the integer is a negative, only at i[0] and if interger is longer than 1 index is valid
+                // This if statement only enables if negative = true
+                else if (input_valid[i] == '-' && input_valid.length() > 1 && i == 0 && negative) {
+                    // Then skip this current iteration
+                    continue;
+                }
+                
+                // If it is anything else, the entire input is invalid
+                // Immediately break out of the loop and restart the input in the outer loop
+                is_valid = false;
+                break; 
+            }
+        }
+        
+        // Re-prompt the input from user again
+        if (is_valid == true) {
+            // The input is correct
+            break;
+        }
+        else {
+            cout << "Input is invalid, try again: ";
+            getline(cin, input_valid);
+        }
+    }
+    
+    return stod(input_valid);
+}
