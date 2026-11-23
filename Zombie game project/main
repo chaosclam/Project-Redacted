@@ -8,69 +8,165 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 #include <cstdlib>
 
 using namespace std;
 double num_valid(string & input_valid, bool, bool);      //integer input validation
-double scientist(double input_valid);
-double zombie(double input_valid);
+double scientistLevelOne(double input_valid);           // scientist playthrough
+double zombie(double input_valid);                      // zombie little mini game?
+
+/***** Function Prototypes *****/
 void mainMenu();
 void battleMenu();
-int range(int, int);
-string scientistName;
 
-double scientist(double menu_choice){
-    string input_valid;
-    double battleMenu_choice;
+
+void battleMenuChoices();
+void attackSequence();
+void itemInventory();
+int scientistStats(int);
+int zombieStats(int);
+
+int attackResultSequencing(int);
+
+int range(int, int);    // random number generator
+int scientistHealthBar = 100;   // global variable for scientist health bar
+int zombieHealthBar = 100;      // global variable for zombie health bar
+string scientistName;   // global variable for scientist name
+
+double scientistLevelOne(double menu_choice){
+
     cout << "You are now the rogue scientist. Enter your name: ";
     getline(cin, scientistName);
+    cout << endl;
     cout <<  scientistName << ", you stand before your former lab partner, who is now slowly starting to get up.";
     cout << " You shout his name but all you hear ";
     cout << "is \'Grr, Grr!\'."<< endl;
     cout << "His eyes have turned black and he attempts to attack you. You're now realizing what you have created." << endl;
-    cout << " You cannot let this escape the lab - it could mean the end of humanity.";
+    cout << "You cannot let this escape the lab - it could mean the end of humanity.";
+    cout << endl << endl;
+    cout << "LEVEL ONE --- PROJECT[REDACTED] COMMENCING..." << endl;
     //first fight begins.
 
     battleMenu();
-    getline(cin, input_valid);
-    battleMenu_choice = num_valid(input_valid, false, false);
-
-    while(true) {
-        // Checks to see if input is valid; short circuit
-        if (battleMenu_choice == 1) {
-            cout << "You are not attacking the zombie....will you or won't you get bit???";
-            break;
-        }
-
-        if(battleMenu_choice == 2) {
-            cout << "You are checking your items...";
-            battleMenu();
-            getline(cin, input_valid);
-            battleMenu_choice = num_valid(input_valid, false, false);
-
-        }
-
-        if(battleMenu_choice == 3) {
-            cout << "You are checking your stats...";
-            battleMenu();
-            getline(cin, input_valid);
-            battleMenu_choice = num_valid(input_valid, false, false);
-        }
-
-        if(battleMenu_choice == 4) {
-            cout << "You are checking the zombie's stats...";
-            battleMenu();
-            getline(cin, input_valid);
-            battleMenu_choice = num_valid(input_valid, false, false);
-        }
-        
- 
-    }
 
     return(0);
 }
 
+void attackSequence(){
+    cout << "The battle between you and your former lab partner has begun. You have no weapons, ";
+    cout << "and all you have are your hands. You must fight for your life!" << endl;
+    int attackResult = range(1, 10); 
+
+    attackResultSequencing(attackResult);
+
+}
+
+int attackResultSequencing(int attackResult){
+
+    string input_valid;
+    double scientistAttack;
+
+    if(attackResult <= 5){
+        cout << "The zombie has attacked you. You now run the risk of turning into a zombie." << endl;
+        scientistHealthBar -= range(0, 30);
+
+        if(scientistHealthBar <= 0){
+            cout << "BETTER LUCK NEXT TIME!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+        }
+    }
+
+    else if(attackResult > 5){
+        cout << "You have successfully dodged the zombie attack." << endl;
+        zombieHealthBar -= range(0, 20);
+
+        if(zombieHealthBar <= 0){
+            cout << "HERO OF HUMANITY!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+        }
+
+        cout << "Press 1 to attack the zombie." << endl;
+        cout << ">> ";
+        getline(cin, input_valid);
+        scientistAttack = num_valid(input_valid, false, false);
+        while(scientistAttack != 1){
+            cout << "You must attack the zombie to survive. Press 1 to attack." << endl;
+            cout << ">> ";
+            getline(cin, input_valid);
+            scientistAttack = num_valid(input_valid, false, false);
+        }
+
+        zombieHealthBar -= range(0, 20);
+    }
+    battleMenu();
+    return(0);
+}
+
+int scientistStats(int scientistHealthBar){
+    cout << "You are checking your stats...";
+    cout << endl << scientistName << " Health Bar: " << scientistHealthBar << endl;
+    //add more to this function later
+    // health bar, damage sustained.
+    // maybe add a recommendation to flee if health is low, or to attack if the zombie is low on health.
+
+   return(0);
+}
+
+int zombieStats(int zombieHealthBar){
+    cout << "You are checking the zombie's stats...";
+    cout << endl << "Zombie Health Bar: " << zombieHealthBar << endl;
+    //add more to this function later
+    // health bar, damage sustained.
+
+    return(0);
+}
+
+
+void itemInventory(){
+    cout << "You are checking your items...";
+
+    //dummy variables for now, will be replaced with actual inventory items later.
+    int weapons, weaponDamage = 5;
+    int scavagedItems, healingAbility = 5;
+    int miscellaneousItems = 1;
+
+    // here is where the items that have been collected will appear, and their damage/health points.
+    // utilizing dynamic memory allocation to deal with the array of items.
+
+    cout << endl << "ITEMS INVENTORY" << endl;
+    cout << "-----------" << endl;
+    //for loop to loop through the items in the inventory array. display a message if 0.
+    //three arrays: both of them two dimensional, last one a regular one. 
+    //one array: weapons and their damage.
+    //second array: other scavanged items and their healing ability.
+    // third array for miscellaneous items.
+
+   //loops through the first weapons array and displays the damage of each weapon, if any exists.
+    for(int i = 0; i < weapons; i++){
+        for(int j = 0; j < weaponDamage; j++){
+            //if statement to cout a message if there is nothing.
+            //else cout the weapon and its damage.
+        }
+    }
+
+    //loops through the scavanged items array and displays the healing ability of each item, if any exists.
+    for(int i = 0; i < scavagedItems; i++){
+        for(int j = 0; j < healingAbility; j++){
+            //if statement to cout a message if there is nothing.
+            //else cout the scavenged item and its healing ability.
+        }
+    }
+
+    for(int i = 0; i < miscellaneousItems; i++){
+        //if statement to cout a message if there is nothing.
+        //else cout the miscellaneous item.
+    }
+}
+
+
+// Displays the battle menu, will reprompt unless attack is selected.
 void battleMenu(){
     cout << endl << endl;
     cout << "\t\t Battle Menu"<< endl;
@@ -79,11 +175,76 @@ void battleMenu(){
     cout << "\t\t 2. \tItems" << endl;
     cout << "\t\t 3. \t"<< scientistName << "'s Stats" << endl;
     cout << "\t\t 4. \tZombie's Stats" << endl;    
+    cout << "\t\t 5. \tLeave Battle" << endl;
 
     cout <<  ">> ";
+
+    battleMenuChoices();
 }
 
 
+void battleMenuChoices(){
+    string input_valid;
+    double battleMenu_choice;
+
+    getline(cin, input_valid);
+    battleMenu_choice = num_valid(input_valid, false, false);
+
+    while(true) {
+
+        // Checks to see if input is valid; short circuit
+        if (battleMenu_choice == 1) {
+            attackSequence();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+            if(battleMenu_choice == 5){
+                cout << "You have left the battle. You are now moving on to level 2." << endl;
+            }
+            break;
+        }
+
+        if(battleMenu_choice == 2) {
+            itemInventory();
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+
+        }
+
+        if(battleMenu_choice == 3) {
+            cout << "You are checking your stats...";
+            scientistStats(scientistHealthBar);
+
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+        }
+
+        if(battleMenu_choice == 4) {
+            cout << "You are checking the zombie's stats...";
+            zombieStats(zombieHealthBar);
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+        }
+
+        if(battleMenu_choice == 5) {
+            cout << "You ran from the zombie. You are now moving on to level 2." << endl;
+            break;
+        }
+        
+        if(battleMenu_choice < 1 || battleMenu_choice > 4){
+            cout << "Wow... you really can't follow the directions...humanity is at stake (if you care...)." << endl;
+            battleMenu();
+            getline(cin, input_valid);
+            battleMenu_choice = num_valid(input_valid, false, false);
+        }
+ 
+    }
+}
+
+// Displays the zombie option. Unable to play as a zombie, so it will display a message.
+// Maybe add a special function, just for fun. 
 double zombie(double menu_choice){
     cout << "Grr. Grr. I'm a zombie.";
     return(0);
@@ -113,7 +274,7 @@ int main(){
         
         // Scientist playthrough
         else if (menu_choice == 1) {
-            scientist(menu_choice);
+            scientistLevelOne(menu_choice);
             break;
         }
         
@@ -129,12 +290,13 @@ int main(){
         }
     }
     
-    srand(time(NULL)); // Seed the random number generator with the current time
+    
     // End of the program
     cout << "Thanks for playing!";
     
 }
 
+// Displays the main menu. Will only pop up at the beginning. 
 void mainMenu() {
     cout << "Welcome to Project [REDACTED]. Please select one of the options below: "<< endl;
     cout << endl; //Menu Options
@@ -147,17 +309,19 @@ void mainMenu() {
     cout <<  ">> ";
 }
 
+// Generates a random number 
 int range(int min, int max) {
+    srand(time(NULL)); // Seed the random number generator with the current time
     int x = min + rand() % max;
     
-    while (true) {
+    /*while (true) {
         if (x > max) {
             x = min + rand() % max;
         }
         else {
             break;
         }
-    }
+    }*/
     
     return x;
 }
@@ -171,12 +335,14 @@ double num_valid(string & input_valid, bool negative, bool decimal_bool) {
         
         // Checks for no input
         if (input_valid.length() == 0) {
-            cout << "Input must not be empty, try again: ";
+            cout << "Follow the instructions. Or you might just end up being bitten...";
+            cout << ">> ";
             getline(cin, input_valid);
             continue;
         }
         else if (input_valid == ".") {
-            cout << "Input must have values and not just a decimal point, try again: ";
+            cout << "Follow the instructions. Or you might just end up being bitten...";
+            cout << ">> ";
             getline(cin, input_valid);
             continue;
         }
@@ -213,11 +379,12 @@ double num_valid(string & input_valid, bool negative, bool decimal_bool) {
             break;
         }
         else {
-            cout << "Input is invalid, try again: ";
+            cout << "Follow the instructions. Or you might just end up being bitten...";
+            cout << ">> ";
             getline(cin, input_valid);
         }
     }
     
     return stod(input_valid);
 }
-}
+
