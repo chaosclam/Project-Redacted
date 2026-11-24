@@ -1,6 +1,6 @@
 //*********************************************************
 // 
-// Zombie title game thing
+// PROJECT [REDACTED]
 //
 // Project contributors: Haylie Burlin, Sam Clements, Diazen Chen
 // Version: 1.1
@@ -9,6 +9,7 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+//#include "player.h"
 
 using namespace std;
 double num_valid(string & input_valid, bool, bool);      //integer input validation
@@ -23,14 +24,17 @@ void battleMenu();
 void battleMenuChoices();
 void attackSequence();
 void itemInventory();
-int scientistStats(int);
+int scientistStats(int, int);
 int zombieStats(int);
 
 int attackResultSequencing(int);
 
 int range(int, int);    // random number generator
+
 int scientistHealthBar = 100;   // global variable for scientist health bar
 int zombieHealthBar = 100;      // global variable for zombie health bar
+
+
 string scientistName;   // global variable for scientist name
 
 double scientistLevelOne(double menu_choice){
@@ -47,14 +51,15 @@ double scientistLevelOne(double menu_choice){
     cout << "LEVEL ONE --- PROJECT[REDACTED] COMMENCING..." << endl;
     //first fight begins.
 
+    cout << "The battle between you and your former lab partner has begun. You have no weapons, ";
+    cout << "and all you have are your hands. You must fight for your life!" << endl;
+
     battleMenu();
 
     return(0);
 }
 
 void attackSequence(){
-    cout << "The battle between you and your former lab partner has begun. You have no weapons, ";
-    cout << "and all you have are your hands. You must fight for your life!" << endl;
     int attackResult = range(1, 10); 
 
     attackResultSequencing(attackResult);
@@ -62,14 +67,16 @@ void attackSequence(){
 }
 
 int attackResultSequencing(int attackResult){
-
+    int scientistPointsofDamage = 0;
+    int zombiePointsofDamage = 0;
     string input_valid;
-    double scientistAttack;
+    int scientistAttack;
 
     if(attackResult <= 5){
-        cout << "The zombie has attacked you. You now run the risk of turning into a zombie." << endl;
-        scientistHealthBar -= range(0, 30);
-
+        cout << endl << "\tThe zombie has attacked you. You now run the risk of turning into a zombie." << endl;
+        scientistPointsofDamage = range(1, 30);
+        cout << "\tYou have sustained " << scientistPointsofDamage << " points of damage!" << endl;
+        scientistHealthBar -= scientistPointsofDamage;
         if(scientistHealthBar <= 0){
             cout << "BETTER LUCK NEXT TIME!" << endl;
             cout << "GAME OVER" << endl;
@@ -78,8 +85,7 @@ int attackResultSequencing(int attackResult){
     }
 
     else if(attackResult > 5){
-        cout << "You have successfully dodged the zombie attack." << endl;
-        zombieHealthBar -= range(0, 20);
+        cout << endl << "\tYou have successfully dodged the zombie attack." << endl;
 
         if(zombieHealthBar <= 0){
             cout << "HERO OF HUMANITY!" << endl;
@@ -98,15 +104,20 @@ int attackResultSequencing(int attackResult){
             scientistAttack = num_valid(input_valid, false, false);
         }
 
-        zombieHealthBar -= range(0, 20);
+        zombiePointsofDamage = range(1, 20);
+        cout << endl << "\tThe zombie sustained " << zombiePointsofDamage << " points of damage!" << endl;
+        zombieHealthBar -= zombiePointsofDamage;
     }
     battleMenu();
     return(0);
 }
 
 int scientistStats(int scientistHealthBar){
+    int takenDamage = 100 - scientistHealthBar;
     cout << "You are checking your stats...";
-    cout << endl << scientistName << " Health Bar: " << scientistHealthBar << endl;
+    cout << endl << scientistName << "'s Health Bar: " << scientistHealthBar << endl;
+    cout << "Taken Damage: " << takenDamage << endl;
+
     //add more to this function later
     // health bar, damage sustained.
     // maybe add a recommendation to flee if health is low, or to attack if the zombie is low on health.
@@ -171,7 +182,7 @@ void battleMenu(){
     cout << endl << endl;
     cout << "\t\t Battle Menu"<< endl;
     cout << "\t\t-------------" << endl;
-    cout << "\t\t 1. \tAttack" << endl;
+    cout << "\t\t 1. \tBattle" << endl;
     cout << "\t\t 2. \tItems" << endl;
     cout << "\t\t 3. \t"<< scientistName << "'s Stats" << endl;
     cout << "\t\t 4. \tZombie's Stats" << endl;    
@@ -314,14 +325,6 @@ int range(int min, int max) {
     srand(time(NULL)); // Seed the random number generator with the current time
     int x = min + rand() % max;
     
-    /*while (true) {
-        if (x > max) {
-            x = min + rand() % max;
-        }
-        else {
-            break;
-        }
-    }*/
     
     return x;
 }
@@ -387,4 +390,5 @@ double num_valid(string & input_valid, bool negative, bool decimal_bool) {
     
     return stod(input_valid);
 }
+
 
