@@ -3,13 +3,13 @@
 // PROJECT [REDACTED]
 //
 // Project contributors: Haylie Burlin, Sam Clements, Diazen Chen
-// Version: 1.1
+// Version: 1.2
 //*********************************************************/
 
 #include <iostream>
 #include <string>
 #include <cstdlib>
-//#include "player.h"
+
 
 using namespace std;
 double num_valid(string & input_valid, bool, bool);      //integer input validation
@@ -19,12 +19,20 @@ double zombie(double input_valid);                      // zombie little mini ga
 /***** Function Prototypes *****/
 void mainMenu();
 void battleMenu();
-
+void scavangeMenu();
 
 void battleMenuChoices();
+void scavangeMenuChoices();
+
 void attackSequence();
 void itemInventory();
-int scientistStats(int, int);
+void scavanging();
+
+void hallwayOption();
+void cabinetOption();
+void closetOption();
+
+int scientistStats(int);
 int zombieStats(int);
 
 int attackResultSequencing(int);
@@ -48,7 +56,7 @@ double scientistLevelOne(double menu_choice){
     cout << "His eyes have turned black and he attempts to attack you. You're now realizing what you have created." << endl;
     cout << "You cannot let this escape the lab - it could mean the end of humanity.";
     cout << endl << endl;
-    cout << "LEVEL ONE --- PROJECT[REDACTED] COMMENCING..." << endl;
+    cout << " --- PROJECT[REDACTED] COMMENCING..." << endl;
     //first fight begins.
 
     cout << "The battle between you and your former lab partner has begun. You have no weapons, ";
@@ -73,9 +81,9 @@ int attackResultSequencing(int attackResult){
     int scientistAttack;
 
     if(attackResult <= 5){
-        cout << endl << "\tThe zombie has attacked you. You now run the risk of turning into a zombie." << endl;
+        cout << endl << "The zombie has attacked you. You now run the risk of turning into a zombie." << endl;
         scientistPointsofDamage = range(1, 30);
-        cout << "\tYou have sustained " << scientistPointsofDamage << " points of damage!" << endl;
+        cout << "You have sustained " << scientistPointsofDamage << " points of damage!" << endl;
         scientistHealthBar -= scientistPointsofDamage;
         if(scientistHealthBar <= 0){
             cout << "BETTER LUCK NEXT TIME!" << endl;
@@ -85,7 +93,7 @@ int attackResultSequencing(int attackResult){
     }
 
     else if(attackResult > 5){
-        cout << endl << "\tYou have successfully dodged the zombie attack." << endl;
+        cout << endl << "You have successfully dodged the zombie attack." << endl;
 
         if(zombieHealthBar <= 0){
             cout << "HERO OF HUMANITY!" << endl;
@@ -105,7 +113,7 @@ int attackResultSequencing(int attackResult){
         }
 
         zombiePointsofDamage = range(1, 20);
-        cout << endl << "\tThe zombie sustained " << zombiePointsofDamage << " points of damage!" << endl;
+        cout << endl << "The zombie sustained " << zombiePointsofDamage << " points of damage!" << endl;
         zombieHealthBar -= zombiePointsofDamage;
     }
     battleMenu();
@@ -134,6 +142,75 @@ int zombieStats(int zombieHealthBar){
     return(0);
 }
 
+
+void scavanging(){
+    bool cabinet = false;
+    bool hallway = false;
+    bool closet = false;
+
+    int attackResult = range(1, 4);
+    int scientistPointsofDamage = 0;
+    string input_valid;
+    double options;
+
+    cout << "You are scavanging the area for supplies. The lab is small, and you have to be careful, you never know when the zombie might appear." << endl;
+    cout << endl << "You shut the door to the lab firmly behind you, the zombie on the ground, its 'Gr's echoing. Left (1) or Right (2)?" << endl;
+    cout << ">> ";
+    //left is hallway, right is closet. if you go into the closet, it will provide an option to go into the cabinet. 
+    getline(cin, input_valid);
+    options = num_valid(input_valid, false, false);
+
+    while(true){
+        if(options == 1){
+            hallwayOption();
+            break;
+        }
+        else if(options == 2){
+            closetOption();
+            break;
+        }
+        else{
+            cout << "So you didn't pick an option...I guess you're about to reap the consequences!" << endl;
+            if(attackResult <= 5){
+                cout << endl << "\tThe zombie has attacked you." << endl;
+                scientistPointsofDamage = range(1, 30);
+                cout << "\tYou have sustained " << scientistPointsofDamage << " points of damage!" << endl;
+                scientistHealthBar -= scientistPointsofDamage;
+                if(scientistHealthBar <= 0){
+                    cout << "BETTER LUCK NEXT TIME!" << endl;
+                    cout << "GAME OVER" << endl;
+                    exit(0);
+                }
+                else{
+                    cout << "You have survived the zombie attack. You must continue scavanging to find supplies." << endl;
+                    cout << "Left (1) or Right (2)?" << endl;
+                    cout << ">> ";
+                    getline(cin, input_valid);
+                    options = num_valid(input_valid, false, false);
+                }
+            }
+        }   
+    }
+    
+    scavangeMenu();
+}
+
+void hallwayOption(){
+    //two items will go in here
+    cout << "you are in the hallway." << endl;
+
+}
+
+void cabinetOption(){
+    //two items will go in here
+    cout << "you are in the cabinet." << endl;
+
+}
+
+void closetOption(){
+    //two items will go in here
+    cout << "you are in the closet." << endl;
+}
 
 void itemInventory(){
     cout << "You are checking your items...";
@@ -193,6 +270,48 @@ void battleMenu(){
     battleMenuChoices();
 }
 
+void scavangeMenu(){
+    cout << endl << endl;
+    cout << "\t\t Scavange Menu"<< endl;
+    cout << "\t\t-------------" << endl;
+    cout << "\t\t 1. \tScavange" << endl;
+    cout << "\t\t 2. \tBattle Menu" << endl;
+
+    cout <<  ">> ";
+
+    scavangeMenuChoices();
+}
+
+void scavangeMenuChoices(){
+    string input_valid;
+    double scavangeMenu_choice;
+
+    getline(cin, input_valid);
+    scavangeMenu_choice = num_valid(input_valid, false, false);
+
+    while(true) {
+
+        // Checks to see if input is valid; short circuit
+        if (scavangeMenu_choice == 1) {
+            cout << "Make sure to look around, you never know what you might find..." << endl;
+            scavanging();
+            break;
+        }
+
+        if(scavangeMenu_choice == 2) {
+            battleMenu();
+            break;
+        }
+        
+        if(scavangeMenu_choice < 1 || scavangeMenu_choice > 2){
+            cout << "Wow... you really can't follow the directions...humanity is at stake (if you care...)." << endl;
+            scavangeMenu();
+            getline(cin, input_valid);
+            scavangeMenu_choice = num_valid(input_valid, false, false);
+        }
+ 
+    }
+}
 
 void battleMenuChoices(){
     string input_valid;
@@ -240,7 +359,9 @@ void battleMenuChoices(){
         }
 
         if(battleMenu_choice == 5) {
-            cout << "You ran from the zombie. You are now moving on to level 2." << endl;
+            cout << "You escaped from the zombie. Let's see what you can find around here." << endl;
+            cout << endl << "--- PROJECT[REDACTED] COMMENCING...SCAVANGE AND BATTLE" << endl;
+            scavangeMenu();
             break;
         }
         
@@ -390,5 +511,3 @@ double num_valid(string & input_valid, bool negative, bool decimal_bool) {
     
     return stod(input_valid);
 }
-
-
