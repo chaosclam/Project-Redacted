@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="playerzombiecode/playerzombiecode.vcxproj" Id="5179ad20-1ab4-4fed-a395-2487277ac1b6" />
+</Solution>

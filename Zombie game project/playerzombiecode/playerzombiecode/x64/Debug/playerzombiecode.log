@@ -1,0 +1,3 @@
+﻿  playerzombiecode.cpp
+C:\Users\Samuel Clements\source\mycodeHome\playerzombiecode\playerzombiecode\playerzombiecode.cpp(128,12): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
+  playerzombiecode.vcxproj -> C:\Users\Samuel Clements\source\mycodeHome\playerzombiecode\x64\Debug\playerzombiecode.exe
