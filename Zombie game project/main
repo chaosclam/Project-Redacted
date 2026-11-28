@@ -377,9 +377,29 @@ void battleMenuChoices(){
 
 // Displays the zombie option. Unable to play as a zombie, so it will display a message.
 // Maybe add a special function, just for fun. 
-double zombie(double menu_choice){
-    cout << "Grr. Grr. I'm a zombie.";
-    return(0);
+void zombie(){
+    cout << "⣿⣿⡛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⣿⣿⠉⠿⣛⣻⣯⣭⣇⣙⠋⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⢯⢋⣵⣾⣿⡿⣫⣭⣽⣿⣿⣎⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⢣⣿⣿⣶⣶⣿⠿⣫⣭⣝⢿⣿⡀⢹⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⢨⢒⣮⢻⡿⣯⢸⣿⣋⣹⠁⡿⠅⣸⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⡈⣛⣁⣬⡤⣬⣄⠙⢟⣁⠼⠋⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿\n";
+    cout << "⣿⣿⡏⠌⣤⣬⣬⠠⠛⠁⠠⠀⣿⣋⢠⠙⣿⣿⣿⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣷⣾⣭⣭⡾⠀⡀⠂⣸⢷⣿⠀⣇⡘⣿⣿⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⣿⡇⠀⢕⠁⠟⠃⠈⢤⡿⢷⡈⢿⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⣿⡀⡁⢂⠄⠀⣶⡎⢈⡻⡈⠩⠈⢛⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⡿⠐⡄⢁⠐⢸⣿⠇⢸⠀⠀⠀⢐⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⠇⠀⠐⠈⡃⠷⡶⠀⠘⣤⣷⣶⢹⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⡟⠋⣾⠿⠧⠠⣸⣷⣶⠀⠀⠙⢿⡿⡸⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣷⢠⠅⡌⢎⡓⡼⢫⠣⠁⠀⣐⡀⢤⣁⣿⣿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣘⣸⣕⡂⢁⠕⠊⡁⣠⣾⣬⡹⣧⢻⣿⢿⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⣿⣿⢃⣤⡿⡇⠿⡿⠿⡍⢩⣤⣤⡑⠓⢹\n";
+    cout << "⣿⣿⣿⣿⣿⣿⣿⣏⢊⡌⠡⠞⣩⣶⣿⣶⣤⠈⠋⡉⠠⣿\n";
+    cout << "⣿⣿⣿⣿⣿⣿⣿⣿⣤⣤⣤⠠⠬⠭⠭⢅⣂⣠⣤⣤⣴⣿\n\n";
+    
+    
+    cout << "You found an easter egg!\n";
+    cout << "Restart the program to play the game.\n\n";
 }
 
 
@@ -412,7 +432,7 @@ int main(){
         
         // Zombie playthrough
         else if (menu_choice == 2) {
-            zombie(menu_choice);
+            zombie();
             break;
         }
         
