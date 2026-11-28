@@ -1,71 +1,80 @@
-#include <iostream>
+#include <iostream>           //Latest version, uploaded 6:16 pm Friday 11/27/26
 #include <limits>
 #include <string>
 #include <cstdlib>
 #include <ctime>
 using namespace std;
 
+int damageStorage = 0;
+int damageCount = 0;
+int weaponCount = 0;
 class player{
 private:
 	string playerName;
-	int maxHealth = 30;
-	int currentHealth = 30;
-	int playerDefense = 0;
-	int playerDamage = 5;
+	int maxHealth = 100;
+	int currentHealth = 100;
+	//=======================================================
+	int playerMaxDefense = 0;
+	//=======================================================
+	int playerMaxDamage = 5;
+	//=======================================================
 	int invSIZE = 2;
 	int soundLevel = 0;
 	int attackChance = 5;
 public:
-	//
+	//=======================================================
 	void birthName(string name) {
 		playerName = name;
 	}
 	string getName() {
 		return playerName;
 	}
-	//
+	//=======================================================
 	void displayStats() {
 		cout << playerName << "'s stats" << endl;
 		cout << "Player health: " << currentHealth << "/" << maxHealth << endl;
-		cout << "Player defense: " << playerDefense << endl;
-		cout << "Player damage: " << playerDamage << endl;
+		cout << "Player defense: " << playerMaxDefense << endl;
+		cout << "Player damage: " << playerMaxDamage << endl;
 		cout << "Player inventory: " << invSIZE << endl;
 	}
-	//
+	//=======================================================
 	void modifyMaxHealth(int amount) {
 		maxHealth += amount;
 	}
 	int getMaxHealth() {
 		return maxHealth;
 	}
-	void modifyCurrentHealth(int amount) {
+	void modifyCurrentHealthHeal(int amount) {
 		currentHealth += amount;
+	}
+	void modifyCurrentHealthDamage(int amount) {
+		currentHealth -= (amount - playerMaxDefense);
 	}
 	int getCurrentHealth() {
 		return currentHealth;
 	}
-	//
+	//=======================================================
 	void modifyDefense(int amount) {
-		playerDefense += amount;
+		playerMaxDefense += amount;
 	}
 	int getDefense() {
-		return playerDefense;
+		return playerMaxDefense;
 	}
-	//
-	void modifyDamage(int amount) {
-		playerDamage += amount;
+	//=======================================================
+	void modifyMaxDamage(int amount) {
+		playerMaxDamage += amount;
 	}
-	int getDamage() {
-		return playerDamage;
+	int getMaxDamage() {
+		return playerMaxDamage;
 	}
-	//
+	//=======================================================
 	void modifyInventorySize(int amount) {
 		invSIZE += amount;
 	}
 	int getInvSize() {
 		return invSIZE;
 	}
-	//
+	//=======================================================
 	void modifySound(int amount) {
 		soundLevel += amount;
 		attackChance += soundLevel;
@@ -80,11 +89,11 @@ public:
 	int getAttackChance() {
 		return attackChance;
 	}
-	//
+	//=======================================================
 	bool attackCheck() {
 		bool attack = false;
-		int samplePaper = rand() % 100 + 1;
-		if (samplePaper <= attackChance) {
+		int samplePaper = rand() % 100 + 1; //Those who know
+		if (samplePaper <= attackChance) {  //iykyk
 			attack = true;
 		}
 		else {
@@ -92,66 +101,105 @@ public:
 		}
 		return attack;
 	}
-	//
+	//=======================================================
 };
-
+    //=======================================================
 class item {
 private:
 	string name;
-	int healAmount;
-	int maxHealth;
-	int maxDamage;
-	int tempDamage;
-	int tempDefense;
-	int maxDefense;
+	int healAmount = 0;
+	int maxDamage = 0;
+	int maxDefense = 0;
 public:
 	void itemName(string tempName){
 		name = tempName;
 	}
-	//
+	//=======================================================
 	void itemHealAmount(int heal) {
 		healAmount = heal;
 	}
 	int getHealAmount() {
 		return healAmount;
 	}
-	//
-	void itemMaxH(int maxH) {
-		maxHealth = maxH;
-	}
-	int getItemMaxH() {
-		return maxHealth;
-	}
+	//=======================================================
 	void itemMaxDmg(int maxDmg) {
 		maxDamage = maxDmg;
 	}
-	void itemTempDmg(int tempDmg) {
-		tempDamage = tempDmg;
+	int getMaxDmg() {
+		return maxDamage;
 	}
-	void itemTempDef(int tempDef) {
-		tempDefense = tempDef;
-	}
-	void itemMaxDef(int maxDef) {
+	//=======================================================
+	void itemDef(int maxDef) {
 		maxDefense = maxDef;
 	}
-	void interactHealth(player& person) {
+	int getItemDef() {
+		return maxDefense;
+	}
+	//=======================================================
+	void useHeal(player& person) {
 		int x = person.getMaxHealth();
 		int y = getHealAmount();
 		int z = person.getCurrentHealth();
 		while ((y + z) > x) {
 			y--;
 		}
-		person.modifyCurrentHealth(y);
+		person.modifyCurrentHealthHeal(y);
 	}
-	void interactMaxHealth(player& person) {
-		int y = getItemMaxH();
-		person.modifyMaxHealth(y);
+	//=======================================================
+	void useDefense(player& person) {
+		int a = getItemDef();
+		int b = person.getDefense();
+		if (b >= 10) {
+			cout << "You are already at max defense" << endl;
+		}
+		else {
+			person.modifyDefense(a);
+		}
+
 	}
+	//=======================================================
+	void equipNewWeapon(player& person) {
+		int a = getMaxDmg();
+		if (damageCount > 0) {
+			person.modifyMaxDamage(damageStorage);
+			person.modifyMaxDamage(a);
+			damageStorage = damageStorage - damageStorage;
+			damageStorage -= a;
+		}
+		else {
+			person.modifyMaxDamage(a);
+			damageStorage -= a;
+			damageCount++;
+			weaponCount++;
+		}
+	}
+	//=======================================================
 };
+	//=======================================================
 int main() {
 	srand(time(NULL));
 	player character;
 	string playerName;
+	/*//=======================================================				VVV
+	//Machete
+	item machete;
+	string macheteName = "Machete";
+	int macheteDamage = 15;
+	machete.itemName(macheteName);
+	machete.itemMaxDmg(macheteDamage);										
+	machete.equipNewWeapon(character);
+	//Machete
+	//=======================================================				This section may be copy and pasted into main to ensure that the damage calculations work properly				| This is not how the items will actually be implemented.
+	//Fire Axe																Only use the machete section first, if works, damage should be 20, then use both examples, damage should be 25. | This is just to ensure that the program is running
+	item fireAxe;															The 3 numbers at the bottom are just tests, if working properly, machete: 1, -15, 1 | Both: 1, -20, 1			| properly.
+	string fireAxeName = "Fire Axe";
+	int fireAxeDamage = 20;														This code MUST be run in main for the test to work!
+	fireAxe.itemName(fireAxeName);
+	fireAxe.itemMaxDmg(fireAxeDamage);
+	fireAxe.equipNewWeapon(character);
+	//Fire Axe
+	//=======================================================				^^^
+	*/
 	cout << "Please enter your name." << endl;
 	cout << ">>";
 	cin >> playerName;
@@ -164,6 +212,10 @@ int main() {
 		cin >> playerName;
 	}
 	character.birthName(playerName);
+
 	character.displayStats();
+		cout << damageCount << endl;
+		cout << damageStorage << endl;
+		cout << weaponCount << endl;
 	return 0;
 }
