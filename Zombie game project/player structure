@@ -1,6 +1,6 @@
 #include <iostream>           //Latest version, uploaded 6:16 pm Friday 11/27/26
-#include <limits>
-#include <string>
+#include <limits>			  //I will be making all the items by tonight
+#include <string>			  //Might also introduce new inventory system and crit chance
 #include <cstdlib>
 #include <ctime>
 using namespace std;
