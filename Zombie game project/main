@@ -3,7 +3,7 @@
 // PROJECT [REDACTED]
 //
 // Project contributors: Haylie Burlin, Sam Clements, Diazen Chen
-// Version: 1.2
+// Version: 2.0
 //*********************************************************/
 
 #include <iostream>
@@ -16,21 +16,19 @@
 using namespace std;
 double num_valid(string& input_valid, bool, bool);      //integer input validation
 double scientistLevelOne(double input_valid);           // scientist playthrough
-double zombie(double input_valid);                      // zombie little mini game?
 
-//===================================================================sc
-//    Class establishment V V V
+//    Class establishment 
 
 int damageStorage = 0;
 int damageCount = 0;
 int weaponCount = 0;
 
 class player; //Establishment of player class so that item class works
-//=======================================================
+
 class item {
 private:
     string itemName;
-    int itemAmmo = 0;
+
     int itemHeal = 0;
     int itemDamage = 0;
     int itemDefense = 0;
@@ -41,66 +39,65 @@ public:
     string getItemName() {
         return itemName;
     }
-    //=======================================================
+
     void setItemHealAmount(int heal) {
         itemHeal = heal;
     }
     int getHealAmount() {
         return itemHeal;
     }
-    //=======================================================
+
     void setItemDamage(int maxDmg) {
         itemDamage = maxDmg;
     }
     int getItemDamage() {
         return itemDamage;
     }
-    //=======================================================
+
     void setItemDefense(int maxDef) {
         itemDefense = maxDef;
     }
     int getItemDefense() {
         return itemDefense;
     }
-    //=======================================================
+
     void useHealItem(player& person);
-    //=======================================================
+
     void useDefenseItem(player& person);
-    //=======================================================
+
     void equipNewWeapon(player& person);
-    //=======================================================
+
 };
 class player {
 private:
-    //=======================================================
+
     string playerName;
-    //=======================================================
+
     int maxHealth = 100;
     int currentHealth = 100;
-    //=======================================================
+
     int playerMaxDefense = 0;
-    //=======================================================
+
     int playerMaxDamage = 5;
-    //=======================================================
+
     vector<item>playerInventory;
-    int soundLevel = 0;
     int attackChance = 5;
 public:
-    //=======================================================
+
     void birthName(string name) {
         playerName = name;
     }
     string getName() {
         return playerName;
     }
-    //=======================================================
+
     void displayStats() {
         cout << playerName << "'s stats" << endl;
-        cout << "Player health: " << currentHealth << "/" << maxHealth << endl;
-        cout << "Player defense: " << playerMaxDefense << endl;
-        cout << "Player damage: " << playerMaxDamage << endl;
+        cout << "Health: " << currentHealth << "/" << maxHealth << endl;
+        cout << "Defense: " << playerMaxDefense << endl;
+        cout << "Damage: " << playerMaxDamage << endl;
     }
-    //=======================================================
+
     void modifyMaxHealth(int amount) {
         maxHealth += amount;
     }
@@ -121,41 +118,26 @@ public:
     int getCurrentHealth() {
         return currentHealth;
     }
-    //=======================================================
+
     void modifyPlayerDefense(int amount) {
         playerMaxDefense += amount;
     }
     int getPlayerDefense() {
         return playerMaxDefense;
     }
-    //=======================================================
+
     void modifyMaxDamage(int amount) {
         playerMaxDamage += amount;
     }
     int getMaxDamage() {
         return playerMaxDamage;
     }
-    //=======================================================
-    void modifySound(int amount) {
-        soundLevel += amount;                                    //  <--
-        attackChance += soundLevel;
 
-        while (attackChance < 0) {
-            attackChance++;                                      //  <-- This section is experimental, may not be in final product.
-        }
-    }
-    int getSoundLevel() {
-        return soundLevel;                                      //   <--
-    }
-    int getAttackChance() {
-        return attackChance;
-    }
-    //=======================================================
     bool attackCheck() {
         bool attack = false;
-        int samplePaper = rand() % 100 + 1; //Those who know
-        if (samplePaper <= attackChance) {  //iykyk
-            attack = true;                                       //  <--
+        int samplePaper = rand() % 100 + 1; 
+        if (samplePaper <= attackChance) {  
+            attack = true;                                       
         }
         else {
             attack = false;
@@ -171,7 +153,7 @@ public:
             weaponCheck = true;
         }
         if (weaponCheck == true) {
-            //excuse the alternation between \n and endl; I was experimenting with which I prefer to use
+            
             if (playerInventory.size() == 10) {
                 string yesOrNo;
                 cout << "You are overencumbered.\n";
@@ -212,16 +194,19 @@ public:
                 }
 
             }
+
             for (int i = 0; i < playerInventory.size(); i++) {
                 itemDamageCheck = playerInventory[i].getItemDamage();
                 if (itemDamageCheck > 0) {
                     break;
                 }
             }
+
             if (itemDamageCheck == 0) {
                 playerInventory.push_back(addedItem);
                 addedItem.equipNewWeapon(*this);
             }
+
             else if (itemDamageCheck > 0) {
                 cout << "You already are carrying a weapon.\n";
                 cout << "Do you wish to replace it?\n";
@@ -311,6 +296,7 @@ public:
         }
     }
     vector<item>inventoryDisplay;
+
     void displayUsableInventory() {
 
         inventoryDisplay.clear();
@@ -334,7 +320,7 @@ public:
             }
         }
     }
-    //=======================================================
+
 };
 
 void item::useHealItem(player& person) {
@@ -388,7 +374,6 @@ void itemInventory();
 void scavenging();
 
 void hallwayOption();
-void cabinetOption();
 void closetOption();
 
 int scientistStats();
@@ -399,7 +384,6 @@ int attackResultSequencing(int);
 int range(int, int);    // random number generator
 
 int zombieHealthBar = 100;      // global variable for zombie health bar
-
 
 string scientistName;   // global variable for scientist name
 
@@ -480,30 +464,34 @@ int attackResultSequencing(int attackResult) {
 }
 
 int scientistStats() {
+    if (scientist.getCurrentHealth() <= 0) {
+            cout << "BETTER LUCK NEXT TIME!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+    }
+
     cout << "You are checking your stats..." << endl;
     scientist.displayStats();
-    //add more to this function later
-    // health bar, damage sustained.
-    // maybe add a recommendation to flee if health is low, or to attack if the zombie is low on health.
+
 
     return(0);
 }
 
 int zombieStats(int zombieHealthBar) {
+    if (zombieHealthBar <= 0) {
+            cout << "HERO OF HUMANITY!" << endl;
+            cout << "VICTORY" << endl;
+            exit(0);
+    }
+
     cout << "You are checking the zombie's stats...";
     cout << endl << "Zombie Health Bar: " << zombieHealthBar << endl;
-    //add more to this function later
-    // health bar, damage sustained.
 
     return(0);
 }
 
 
 void scavenging() {
-    bool cabinet = false;
-    bool hallway = false;
-    bool closet = false;
-
     int attackResult = range(1, 4);
     int scientistPointsofDamage = 0;
     string input_valid;
@@ -512,7 +500,9 @@ void scavenging() {
     cout << "You are scavenging the area for supplies. The lab is small, and you have to be careful, you never know when the zombie might appear." << endl;
     cout << endl << "You shut the door to the lab firmly behind you, the zombie on the ground, its 'Gr's echoing. Left (1) or Right (2)?" << endl;
     cout << ">> ";
-    //left is hallway, right is closet. if you go into the closet, it will provide an option to go into the cabinet. 
+
+    //left is hallway, right is closet
+
     getline(cin, input_valid);
     options = num_valid(input_valid, false, false);
 
@@ -552,67 +542,57 @@ void scavenging() {
 }
 
 void hallwayOption() {
-    //two items will go in here
-    cout << "you are in the hallway." << endl;
-    cout << "You found a dead security guard and begin to loot him." << endl;
-    cout << "You found a security vest, and a bandage." << endl;
+    cout << endl << "The lights flicker as you step into the hallway. A bang rattles the door to the lab and you make your way down the cold hallway";
+    cout << "that you've walked thousands of times before." << endl;
+    cout << endl << "But wait...Of course! How could you forget? All you have with you are your hands, and that's no way to beat";
+    cout << " a zombie. You find a dead security guard, his stuff untouched." << endl;
+    cout << endl << "You have no time to think, and when you search him you find a security vest and a bandage." << endl;
+    cout << "You put the security vest on, hoping it will withstand the zombie attacks." << endl;
     scientist.addItemToInventory(securityVest);
     scientist.addItemToInventory(bandage);
     
 
 }
 
-void cabinetOption() {
-    //two items will go in here
-    cout << "you are in the cabinet." << endl;
-
-}
-
 void closetOption() {
-    //two items will go in here
-    cout << "you are in the closet." << endl;
-    cout << "You found a scalpel, and medkit." << endl;
+    cout << endl << "You made it safely to the closet. You look around. Dust has settled over the abandoned items inside..." << endl;
+    cout << "Ah! But what do you find? A scalpel and a medkit.\n";
+    cout << "Maybe these will come in handy? You pocket the scalpel and the medkit.";
+    cout << " The scalpel will now increase your attacking ability." << endl << endl;
     scientist.addItemToInventory(scalpel);
     scientist.addItemToInventory(medkit);
 }
 
 void itemInventory() {
     int yesOrNo = 0;
-    cout << "You are checking your items..." << endl;
+    string input_valid;
+    cout << endl << "You are checking your items..." << endl;
     cout << endl;
+
     scientist.displayUsableInventory();
+    
     if (scientist.inventoryDisplay.size() == 0)
     {
         cout << "You have no usable items." << endl;
         return;
     }
     cout << endl;
-    cout << "Use Item, 1. Yes, 2. No." << endl;
+    cout << "Use Items? Yes (1) or No (2)" << endl;
     cout << ">> ";
-    cin >> yesOrNo;
-    while (cin.fail() || cin.peek() != '\n' || (yesOrNo != 1 && yesOrNo != 2)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input, try again." << endl;
-        cout << ">> ";
-        cin >> yesOrNo;
+    getline(cin, input_valid);
+    yesOrNo = num_valid(input_valid, false, false);
 
-    }
     if (yesOrNo == 1) {
-        int healChoice = 0;
+        int healChoice;
         string usedItem;
-        cout << "Choose which item to use." << endl;
+        string input_valid;
+
+        cout << "Choose which item to use: " << endl;
         scientist.displayUsableInventory();
         cout << endl;
         cout << ">> ";
-        cin >> healChoice;
-        while (cin.fail() || cin.peek() != '\n' || healChoice < 1 || healChoice > scientist.inventoryDisplay.size()) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid input, try again." << endl;
-            cout << ">> ";
-            cin >> healChoice;
-        }
+        getline(cin, input_valid);
+        healChoice = num_valid(input_valid, false, false);
         scientist.inventoryDisplay[healChoice - 1].useHealItem(scientist);
         usedItem = scientist.inventoryDisplay[healChoice - 1].getItemName();
         scientist.removeInventoryItem(usedItem);
@@ -625,6 +605,18 @@ void itemInventory() {
 
 // Displays the battle menu, will reprompt unless attack is selected.
 void battleMenu() {
+    if (scientist.getCurrentHealth() <= 0) {
+            cout << "BETTER LUCK NEXT TIME!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+    }
+
+    if (zombieHealthBar <= 0) {
+            cout << "HERO OF HUMANITY!" << endl;
+            cout << "VICTORY" << endl;
+            exit(0);
+    }
+    
     cout << endl << endl;
     cout << "\t\t Battle Menu" << endl;
     cout << "\t\t-------------" << endl;
@@ -697,7 +689,7 @@ void battleMenuChoices() {
             getline(cin, input_valid);
             battleMenu_choice = num_valid(input_valid, false, false);
             if (battleMenu_choice == 5) {
-                cout << "You have left the battle. You are now moving on to level 2." << endl;
+                cout << "You have left the battle." << endl;
             }
             break;
         }
@@ -744,118 +736,22 @@ void battleMenuChoices() {
     }
 }
 
-// Displays the zombie option. Unable to play as a zombie, so it will display a message.
-// Maybe add a special function, just for fun. 
-void zombie() {
-
-    cout << "You found an easter egg!\n";
-    cout << "Restart the program to play the game.\n\n";
-}
-
-
 int main() {
-    //Items     V V V
-
-    //Items, create item type, set name, set damage/heal/defense	
-    // =============================================================
-
-    // Weapons	V V V
-
-    //Scalpel ======================================================
+    //Items  
     scalpel.setItemName("Scalpel");
     scalpel.setItemDamage(5);
 
-    //Riot Baton ===================================================
-    item baton;
-    baton.setItemName("Riot Baton");
-    baton.setItemDamage(8);
-
-    //Riot Shield ==================================================
-    item shield;
-    shield.setItemName("Riot Shield");
-    shield.setItemDamage(5);
-    shield.setItemDefense(4);
-
-    //Fire Axe =====================================================
-    item fireAxe;
-    fireAxe.setItemName("Fire Axe");
-    fireAxe.setItemDamage(20);
-
-    //Sig M17 ======================================================
-    item m17;
-    m17.setItemName("Sig Sauer M17");
-    m17.setItemDamage(25);
-
-    //M4A1 =========================================================
-    item m4;
-    m4.setItemName("M4A1");
-    m4.setItemDamage(40);
-
-    //Mop ==========================================================
-    item mop;
-    mop.setItemName("Mop of Doom and Despair"); //ifykyk 😭
-    mop.setItemDamage(100);
-
-    // Consumable Heals V V V
-
-    //Brotato Chips ================================================
-    item brotatoChips;
-    brotatoChips.setItemName("Brotato Chips");
-    brotatoChips.setItemHealAmount(10);
-
-    //Chocolate Crunchy Brunch Bar =================================
-    item brunchBar;
-    brunchBar.setItemName("Chocolate Crunchy Brunch Bar");
-    brunchBar.setItemHealAmount(12);
-
-    //Grandpa Smith Apple===========================================
-    item apple;
-    apple.setItemName("Grandpa Smith Apple");
-    apple.setItemHealAmount(8);
-
-    //Red Cow Energy Drink =========================================
-    item energyDrink;
-    energyDrink.setItemName("Red Cow Energy Drink"); //Does not give you wings
-    energyDrink.setItemHealAmount(6);
-
-    //White Bronster Energy Drink===================================
-    item whiteEnergy;
-    whiteEnergy.setItemName("White Bronster Energy Drink");
-    whiteEnergy.setItemHealAmount(67);
-
-    //Bandage ======================================================
     
     bandage.setItemName("Bandage");
     bandage.setItemHealAmount(20);
 
-    //Medkit =======================================================
+
     medkit.setItemName("Medkit");
     medkit.setItemHealAmount(50);
 
-    // Defensive Items V V V
-
-    //Rubber Hazmat Suit ===========================================
-    item hazmat;
-    hazmat.setItemName("Hazmat Suit");
-    hazmat.setItemDefense(2);
-
-    //Site Security ================================================
    
     securityVest.setItemName("Security Vest");
     securityVest.setItemDefense(4);
-
-    //Riot Gear ====================================================
-    item rioter;
-    rioter.setItemName("Riot Gear");
-    rioter.setItemDefense(6);
-
-    //Rapid Response Team Gear =====================================
-    item rrt;
-    rrt.setItemName("Rapid Response Team Armor");
-    rrt.setItemDefense(10);
-    //==============================================================================================================
-    //==============================================================================================================
-    
 
 
     // Initialization
@@ -873,28 +769,34 @@ int main() {
     // Program
     while (true) {
         // Checks to see if input is valid; short circuit
-        if (menu_choice < 1 || menu_choice > 3) {
-            cout << "\tFollow the instructions in the menu. Or you might just end up being bitten..." << endl;
-            cout << ">> ";
-            getline(cin, input_valid);
-        }
-
         // Scientist playthrough
-        else if (menu_choice == 1) {
+        if (menu_choice == 1) {
             scientistLevelOne(menu_choice);
             break;
         }
 
-        // Zombie playthrough
+        // Exit 
         else if (menu_choice == 2) {
-            zombie();
             break;
         }
 
-        // Exit
-        else {
-            break;
+        while (menu_choice < 1 || menu_choice > 2) {
+            cout << "\tFollow the instructions in the menu. Or you might just end up being bitten..." << endl;
+            cout << ">> ";
+            getline(cin, input_valid);
+            menu_choice = num_valid(input_valid, false, false);
+
+            if (menu_choice == 1) {
+                scientistLevelOne(menu_choice);
+                break;
+            }
+
+            // Exit 
+            else if (menu_choice == 2) {
+                break;
+            }
         }
+
     }
 
 
@@ -920,7 +822,6 @@ int range(int min, int max) {
     srand(time(NULL)); // Seed the random number generator with the current time
     int x = min + rand() % max;
 
-
     return x;
 }
 
@@ -933,7 +834,7 @@ double num_valid(string& input_valid, bool negative, bool decimal_bool) {
 
         // Checks for no input
         if (input_valid.length() == 0) {
-            cout << "Follow the instructions. Or you might just end up being bitten...";
+            cout << endl << "Follow the instructions. Or you might just end up being bitten...";
             cout << ">> ";
             getline(cin, input_valid);
             continue;
