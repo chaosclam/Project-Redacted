@@ -3,7 +3,7 @@
 // PROJECT [REDACTED]
 //
 // Project contributors: Haylie Burlin, Sam Clements, Diazen Chen
-// Version: 1.2
+// Version: 2.0
 //*********************************************************/
 
 #include <iostream>
@@ -468,11 +468,11 @@ void itemInventoryBattle(){
         options = num_valid(input_valid, false, false);
 
         if(options == 1){
-            zombieHealthBar -= 20;
+            zombieHealthBar = zombieHealthBar - 20;
         }
 
         if(options == 2){
-            zombieHealthBar -= 0;
+            zombieHealthBar = zombieHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -480,6 +480,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                zombieHealthBar = zombieHealthBar - 20;
+            }
+
+            if(options == 2){
+                zombieHealthBar = zombieHealthBar;
+            }
         }
     }
     cout << endl << endl;
@@ -496,11 +504,11 @@ void itemInventoryBattle(){
         options = num_valid(input_valid, false, false);
 
         if(options == 1){
-            zombieHealthBar -= 10;
+            zombieHealthBar = zombieHealthBar - 10;
         }
 
         if(options == 2){
-            zombieHealthBar -= 0;
+            zombieHealthBar = zombieHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -508,6 +516,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                zombieHealthBar = zombieHealthBar - 10;
+            }
+
+            if(options == 2){
+                zombieHealthBar = zombieHealthBar;
+            }
         }
     }
 
@@ -520,12 +536,16 @@ void itemInventoryBattle(){
     else{
         cout << " COLLECTED.]";
         cout << endl;
+        cout << "\t USE (1) / DON'T USE (2) >> ";
+        getline(cin, input_valid);
+        options = num_valid(input_valid, false, false);
+
         if(options == 1){
-            zombieHealthBar -= 5;
+            zombieHealthBar = zombieHealthBar - 5;
         }
 
         if(options == 2){
-            zombieHealthBar -= 0;
+            zombieHealthBar = zombieHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -533,6 +553,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                zombieHealthBar = zombieHealthBar - 5;
+            }
+
+            if(options == 2){
+                zombieHealthBar = zombieHealthBar;
+            }
         }
     }
 
@@ -545,12 +573,15 @@ void itemInventoryBattle(){
     else{
         cout << " COLLECTED.]";
         cout << endl;
+        cout << "\t USE (1) / DON'T USE (2) >> ";
+        getline(cin, input_valid);
+        options = num_valid(input_valid, false, false);
         if(options == 1){
-            scientistHealthBar += 15;
+            scientistHealthBar = scientistHealthBar + 15;
         }
 
         if(options == 2){
-            scientistHealthBar += 0;
+            scientistHealthBar = scientistHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -558,6 +589,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                scientistHealthBar = scientistHealthBar + 15;
+            }
+
+            if(options == 2){
+                scientistHealthBar = scientistHealthBar;
+            }
         }
     }
 
@@ -571,12 +610,15 @@ void itemInventoryBattle(){
     else{
         cout << " COLLECTED.]";
         cout << endl;
+        cout << "\t USE (1) / DON'T USE (2) >> ";
+        getline(cin, input_valid);
+        options = num_valid(input_valid, false, false);
         if(options == 1){
-            scientistHealthBar += 30;
+            scientistHealthBar = scientistHealthBar + 30;
         }
 
         if(options == 2){
-            scientistHealthBar += 0;
+            scientistHealthBar = scientistHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -584,6 +626,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                scientistHealthBar = scientistHealthBar + 30;
+            }
+
+            if(options == 2){
+                scientistHealthBar = scientistHealthBar;
+            }
         }
     }
 
@@ -596,12 +646,15 @@ void itemInventoryBattle(){
     else{
         cout << " COLLECTED.]";
         cout << endl;
+        cout << "\t USE (1) / DON'T USE (2) >> ";
+        getline(cin, input_valid);
+        options = num_valid(input_valid, false, false);
         if(options == 1){
-            scientistHealthBar += 20;
+            scientistHealthBar = scientistHealthBar + 20;
         }
 
         if(options == 2){
-            scientistHealthBar += 0;
+            scientistHealthBar = scientistHealthBar;
         }
 
         while(options < 1 || options > 2){
@@ -609,6 +662,14 @@ void itemInventoryBattle(){
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
+
+            if(options == 1){
+                scientistHealthBar = scientistHealthBar + 20;
+            }
+
+            if(options == 2){
+                scientistHealthBar = scientistHealthBar;
+            }
         }
     }
 
