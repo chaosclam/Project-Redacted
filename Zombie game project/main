@@ -96,6 +96,19 @@ int attackResultSequencing(int attackResult){
     string input_valid;
     int scientistAttack;
 
+
+    while(zombieHealthBar <= 0){
+            cout << "HERO OF HUMANITY!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+    }
+
+    while(scientistHealthBar <= 0){
+            cout << "BETTER LUCK NEXT TIME!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+    }
+
     if(attackResult <= 6){
         int option;
         cout << endl << "The zombie has attacked you. You now run the risk of turning into a zombie." << endl;
@@ -133,7 +146,7 @@ int attackResultSequencing(int attackResult){
         int option;
         cout << endl << "You have successfully dodged the zombie attack." << endl;
 
-        if(zombieHealthBar <= 0){
+        while(zombieHealthBar <= 0){
             cout << "HERO OF HUMANITY!" << endl;
             cout << "GAME OVER" << endl;
             exit(0);
@@ -153,6 +166,12 @@ int attackResultSequencing(int attackResult){
         zombiePointsofDamage = range(1, 20);
         cout << endl << "The zombie sustained " << zombiePointsofDamage << " points of damage!" << endl;
         zombieHealthBar -= zombiePointsofDamage;
+
+        while(zombieHealthBar <= 0){
+            cout << "HERO OF HUMANITY!" << endl;
+            cout << "GAME OVER" << endl;
+            exit(0);
+        }
 
         cout << endl << "Check Inventory? Press (1) to check or (2) to continue. ";
         cout << endl << ">> ";
@@ -191,8 +210,6 @@ int scientistStats(int scientistHealthBar){
 int zombieStats(int zombieHealthBar){
     cout << "You are checking the zombie's stats...";
     cout << endl << "Zombie Health Bar: " << zombieHealthBar << endl;
-    //add more to this function later
-    // health bar, damage sustained.
 
     return(0);
 }
@@ -318,11 +335,11 @@ void hallwayOption(){
 
     //two items will go in here
     cout << endl << "The lights flicker as you step into the hallway. A bang rattles the door to the lab and you make your way down the cold hallway you've walked thousands of times before." << endl;
-    cout << "But wait...Of course! How could you forget? All you have with you are your hands, and that's no way to beat";
-    cout << " a zombie. You spot the fire axe hooked onto the wall, and for good measure," << endl;
-    cout <<"take a second look at the slipper floor sign (Will it come in handy?)." << endl;
+    cout << endl << "But wait...Of course! How could you forget? All you have with you are your hands, and that's no way to beat";
+    cout << " a zombie. You spot the fire axe hooked onto the wall, and for good measure, take a second look at the slipper floor sign (will it come in handy?)." << endl;
 
-    cout << endl << "Do you want to pick up these items? 'Gr, Gr' - It's getting louder! Yes(1) or No(2)" << endl;
+    cout << endl << "Do you want to pick up these items? \n";
+    cout << "'Gr, Gr' - It's getting louder! Yes(1) or No(2)" << endl;
     cout << ">> ";
 
     getline(cin, input_valid);
@@ -332,8 +349,7 @@ void hallwayOption(){
         if(options == 1){
             itemInventoryHallway();
         }
-
-        if(options == 2){
+        else if(options == 2){
             int attackResult = range(1, 4);
             int scientistPointsofDamage = 0;
 
@@ -355,7 +371,7 @@ void hallwayOption(){
                     cout << " enough time to make a break for it, and now you have no other option but to sprint past your former friend and head back in the direction";
                     cout << " you came, turning right, and making your way into the closet space.";
                     if(closet == true){
-                        cout << "You've been here before, but it really does make for the best escape path!";
+                        cout << " You've been here before, but it really does make for the best escape path!" << endl;
                         closetOption();
                     }
                     else{
@@ -365,14 +381,14 @@ void hallwayOption(){
                 break;
             }
         }
+    }
 
-        if(options < 1 || options > 2){
+    else if(options < 1 || options > 2){
             cout << "Now, we've warned you before...humanity is at stake! Please follow the rules. Let's try this again..." << endl;
             cout << ">> ";
             getline(cin, input_valid);
             options = num_valid(input_valid, false, false);
         }
-    }
 
 }
 }
@@ -382,9 +398,10 @@ void closetOption(){
     double options;
 
     cout << endl << "You made it safely to the closet. You look around. Dust has settled over the abandoned items inside..." << endl;
-    cout << "Ah! But what do you find? A broom and some edible (?) chips? Maybe these will come in handy." << endl;
+    cout << "Ah! But what do you find? A broom and some edible (?) chips? Maybe these will come in handy." << endl << endl;
     cout << "Do you want to collect these? Yes(1) or No (2) " << endl;
     cout << ">> ";
+
     getline(cin, input_valid);
     options = num_valid(input_valid, false, false);
 
@@ -400,8 +417,8 @@ void closetOption(){
                 battleMenu();
                 break;
             }
-            cout << "Wait! You pull out a small box, and look at that! A cabinet! You open it up and find: a water bottle and a chocolate bar." << endl;
-            cout << "Do you want to take these? Yes(1) or No (2) " << endl;
+            cout << endl << "Wait! You pull out a small box, and look at that! A cabinet! You open it up and find: a water bottle and a chocolate bar." << endl << endl;
+            cout << "Do you want to take these? Yes(1) or No (2) ";
             cout << ">> ";
 
             getline(cin, input_valid);
@@ -423,11 +440,18 @@ void closetOption(){
                 battleMenu();
                 break;
         }
+    }
 
-        while(options < 1 || options > 2){
+    while(options < 1 || options > 2){
             cout << "Ah! What's this? A box fell down and slammed onto your foot. You bite your hand to stop from shouting out, just in case the zombie ";
             cout << "can hear you. Rookie mistake!" << endl;
             scientistHealthBar -= 10;
+
+            while(scientistHealthBar <= 0){
+                cout << "BETTER LUCK NEXT TIME" << endl;
+                cout << "GAME OVER" << endl;
+                exit(0);
+            }
 
             cout << "Let's try this again. " << endl;
             cout << ">> ";
@@ -444,7 +468,6 @@ void closetOption(){
                 break;
             }
         }
-    }
 }
 }
 
