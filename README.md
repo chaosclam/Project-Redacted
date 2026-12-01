@@ -7,7 +7,7 @@ Good luck; look for supplies and watch out for the zombie!
 ---
 
 ## Purpose:
-** Utilizes C++ in order to create this program, highlighting the usage of:
+**Utilizes C++ in order to create this program, highlighting the usage of:
  - Classes
  - Input Validation
  - Basic Recursion
