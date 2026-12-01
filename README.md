@@ -7,11 +7,13 @@ Good luck; look for supplies and watch out for the zombie!
 ---
 
 ## Purpose:
-Utilizes C++ in order to create this program, highlighting the usage of:
+Utilizes knowledge of C++ in order to create this program, highlighting the usage of:
  - Classes
  - Input Validation
  - Basic Recursion
  - Functions
+
+This zombie project serves as a fun mini-RPG game, a quick way to pass the time. You may play the game as many times as you would like; previous run-throughs have no effect on current run-throughs. 
 
 ## Build / Run Program:
 - Download the file "main" located in the Zombie Game Project, in the default location (not the branches).
