@@ -1,8 +1,20 @@
-Project purpose:
-- Demonstrates our coding knowledge and use of classes and input validation
+##Project:
+**A text-based RPG game in which you play as a rogue scientist who accidentally turned your lab partner into a zombie. Your goal as the scientist is to battle the zombie and to scavenge for supplies to be used during your various battles. When your health bar hits 0, you have lost the game and may begin again. If the zombie health bar hits 0, you have won the game and can begin again. 
+---
 
-How to build/run the program:
-- Go into Zombie game project
-- Download the file named "main" and upload it to the IDE of your choice
+##Purpose:
+**Utilizes C++ in order to create this program, highlighting the usage of:
+ - Classes
+ - Input Validation
+ - Basic Recursion
+ - Functions
 
-There are no dependencies needed; everything is in that file
+##Build / Run Program:
+- Download the file "main" located in the Zombie Game Project, in the default location (not the branches).
+- Ensure that your IDE can handle compiling C++.
+- Upload the code to the IDE of your choice.
+
+---
+
+##Prerequisites
+None.
