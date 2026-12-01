@@ -177,7 +177,7 @@ public:
                     cout << endl;
                     for (int i = 0; i < playerInventory.size(); i++) {
                         cout << i + 1 << ". ";
-                        cout << playerInventory[i].getItemName();
+                        cout << playerInventory[i].getItemName() << endl;
                     }
                     int removeChoice2 = 0;
                     cin >> removeChoice2;
