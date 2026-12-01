@@ -612,7 +612,33 @@ void itemInventory() {
         scientist.removeInventoryItem(usedItem);
     }
     else if (yesOrNo == 2) {
-        return;
+        battleMenu();
+    }
+    while (yesOrNo < 1 || yesOrNo > 2) {
+        cout << "Wow... you really can't follow the directions...humanity is at stake (if you care...)." << endl;
+        cout << ">> ";
+        getline(cin, input_valid);
+        yesOrNo = num_valid(input_valid, false, false);
+
+        if (yesOrNo == 1) {
+        int healChoice;
+        string usedItem;
+        string input_valid;
+
+        cout << "Choose which item to use: " << endl;
+        scientist.displayUsableInventory();
+        cout << endl;
+        cout << ">> ";
+        getline(cin, input_valid);
+        healChoice = num_valid(input_valid, false, false);
+        scientist.inventoryDisplay[healChoice - 1].useHealItem(scientist);
+        usedItem = scientist.inventoryDisplay[healChoice - 1].getItemName();
+        scientist.removeInventoryItem(usedItem);
+    }
+    else if (yesOrNo == 2) {
+        battleMenu();
+    }
+
     }
 }
 
