@@ -162,16 +162,13 @@ public:
                 cout << "(Note: at max storage with a weapoon, if you are trying to change out a weapon\n";
                 cout << "you do not need to remove an item)\n";
                 cout << ">> ";
-                cin >> yesOrNo;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                while (cin.fail() || (yesOrNo != "Yes" && yesOrNo != "yes" && yesOrNo != "No" && yesOrNo != "no")) {
-                    cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, yesOrNo);
+                while (yesOrNo != "Yes" && yesOrNo != "yes" && yesOrNo != "No" && yesOrNo != "no") {
                     cout << "Invalid input, try again\n";
                     cout << ">> ";
-                    cin >> yesOrNo;
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    getline(cin, yesOrNo);
                 }
+
                 if (yesOrNo == "Yes" || yesOrNo == "yes") {
                     cout << "Which item do you wish to remove?\n";
                     cout << endl;
@@ -179,17 +176,17 @@ public:
                         cout << i + 1 << ". ";
                         cout << playerInventory[i].getItemName() << endl;
                     }
-                    int removeChoice2 = 0;
-                    cin >> removeChoice2;
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                    while (cin.fail() || cin.peek() != '\n' || (removeChoice2 < 1 || removeChoice2 > playerInventory.size())) {
-                        cin.clear();
-                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    string input_valid;
+                    cout << ">> ";
+                    getline(cin, input_valid);
+                    int removeChoice2 = num_valid(input_valid, false, false);
+                    while (removeChoice2 < 1 || removeChoice2 > playerInventory.size()) {
                         cout << "Invalid input, try again" << endl;
                         cout << ">> ";
-                        cin >> removeChoice2;
-                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                        getline(cin, input_valid);
+                        removeChoice2 = num_valid(input_valid, false, false);
                     }
+
                     playerInventory.erase(playerInventory.begin() + (removeChoice2 - 1));
                 }
 
@@ -249,17 +246,16 @@ public:
             cout << "Do you wish to replace an item?\n";
             cout << "(Choosing \"Yes\" will delete the old item in your inventory)\n";
             cout << ">> ";
-            cin >> yesOrNo2;
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            while (cin.fail() || (yesOrNo2 != "Yes" && yesOrNo2 != "yes" && yesOrNo2 != "No" && yesOrNo2 != "no")) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << ">> ";
+            getline(cin, yesOrNo2);
+            while (yesOrNo2 != "Yes" && yesOrNo2 != "yes" && yesOrNo2 != "No" && yesOrNo2 != "no") {
                 cout << "Invalid input, try again\n";
                 cout << ">> ";
-                cin >> yesOrNo2;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, yesOrNo2);
             }
+
             if (yesOrNo2 == "Yes" || yesOrNo2 == "yes") {
+                string input_valid;
                 int removeChoice = 0;
                 cout << "Choose which item number to remove\n";
                 cout << endl;
@@ -267,16 +263,20 @@ public:
                     cout << i + 1 << ". ";
                     cout << tempDisplayInventory[i].getItemName() << endl;
                 }
-                cin >> removeChoice;
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                while (cin.fail() || cin.peek() != '\n' || (removeChoice < 1 || removeChoice > tempDisplayInventory.size())) {
-                    cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                
+                cout << ">> ";
+                getline(cin, input_valid);
+                removeChoice = num_valid(input_valid, false, false);
+            
+                while (removeChoice < 1 || removeChoice > tempDisplayInventory.size()) {
                     cout << "Invalid input, try again" << endl;
                     cout << ">> ";
-                    cin >> removeChoice;
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    getline(cin, input_valid);
+                    removeChoice = num_valid(input_valid, false, false);
                 }
+                
+                
+                
                 string compareItemNames;
                 compareItemNames = tempDisplayInventory[removeChoice - 1].getItemName();
                 for (int i = 0; i < playerInventory.size(); i++) {
