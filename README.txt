@@ -5,4 +5,4 @@ How to build/run the program:
 - Go into Zombie game project
 - Download the file named "main" and upload it to the IDE of your choice
 
-There are no dependencies; everything is in that file
+There are no dependencies needed; everything is in that file
